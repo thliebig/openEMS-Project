@@ -25,6 +25,7 @@ underneath it to the results it writes out.
    disc_material
    dispersive
    lumped
+   viewer
 
 .. toctree::
    :maxdepth: 1

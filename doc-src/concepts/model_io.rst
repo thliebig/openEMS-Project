@@ -12,9 +12,11 @@ Saving
 -----------
 
 Once modeled, the CSXCAD data structure is usually saved to disk as an
-``.xml`` file. It can be inspected by the :program:`AppCSXCAD` 3D viewer
-for debugging::
+``.xml`` file. It can be inspected for debugging with ``csxcad-view``, the
+Python viewer (see :ref:`concept_viewer`), or the :program:`AppCSXCAD` 3D
+viewer::
 
+    csxcad-view simulation.xml
     AppCSXCAD simulation.xml
 
 .. figure:: images/appcsxcad.png
@@ -240,8 +242,10 @@ Alternatively, one can use Matlab/Octave's :func:`ImportPLY` to
 import a PLY model, export the result to ``.xml``, and load the
 model in Python via :meth:`~CSXCAD.ContinuousStructure.ReadFromXML`.
 
-For exporting, :program:`AppCSXCAD` itself can generate
-POV-Ray, STL, X3D, Polydata-VTK, and PNG file formats.
+For exporting, ``csxcad-view --export`` (or ``Export()`` of the Python
+viewer) writes STL, PLY, VTP, glTF/GLB, SVG and PDF files, see
+:ref:`concept_viewer`; :program:`AppCSXCAD` itself can generate POV-Ray,
+STL, X3D, Polydata-VTK, and PNG file formats.
 
 .. note::
 

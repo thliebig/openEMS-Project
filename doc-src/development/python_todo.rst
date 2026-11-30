@@ -42,7 +42,8 @@ Some model importing and exporting functions are unimplemented
 
 - Workaround: To import an STL file, use
   :meth:`~CSXCAD.CSProperties.CSProperties.AddPolyhedronReader`.
-  To export models, use :program:`AppCSXCAD`.
+  To export models, use ``csxcad-view --export`` (STL, PLY, VTP, glTF) or
+  :program:`AppCSXCAD`.
 
 Mur ABC phase velocity parameter adjustment is unimplemented
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

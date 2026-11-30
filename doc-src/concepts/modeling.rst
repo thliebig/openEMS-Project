@@ -102,6 +102,7 @@ this matters and what it costs:
    but it can always be overridden).
 
 Once modeled, the CSXCAD data structure is usually saved to disk as an
-``.xml`` file and can be inspected in the :program:`AppCSXCAD` 3D viewer.
+``.xml`` file and can be inspected with ``csxcad-view`` (see
+:ref:`concept_viewer`) or the :program:`AppCSXCAD` 3D viewer.
 Saving, reloading, importing/exporting other formats, and third-party
 modeling tools are covered separately in :ref:`concept_model_io`.

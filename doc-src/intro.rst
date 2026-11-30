@@ -16,9 +16,10 @@ meta-material, and medical research.
 The engine is written in C++, and simulations are defined via an extensive
 set of Matlab/Octave or Python interfaces for flexible programming. A separate
 library CSXCAD, also part of the openEMS project, is used for handling geometry
-used in the FDTD simulations. To help programming, a simple graphical user
-interface for CSXCAD, called AppCSXCAD, is also included for inspecting 3D
-models.
+used in the FDTD simulations. To help programming, CSXCAD's Python viewer
+shows a structure, and after the simulation its fields and plots, in one
+window (see :ref:`concept_viewer`); AppCSXCAD, a graphical user interface for
+CSXCAD, is also included for inspecting 3D models.
 
 The project is started and maintained by Thorsten Liebig at the laboratory for
 General and Theoretical Electrical Engineering (ATE), University of Duisburg-Essen

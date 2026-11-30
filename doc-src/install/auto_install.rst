@@ -51,6 +51,10 @@ using Python with CSXCAD or openEMS.
         source ~/opt/openEMS/venv/bin/activate  # if not activated
         pip3 install scikit-rf
 
+    The viewer for structures and results (:ref:`concept_viewer`) needs
+    ``vtk``, and ``PySide6`` for its window, installed the same way:
+    ``pip3 install vtk PySide6``.
+
 Customize Install
 ------------------
 

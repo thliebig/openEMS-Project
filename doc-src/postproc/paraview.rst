@@ -10,6 +10,11 @@ created during the simulation. For troubleshooting malfunctioning simulations
 or understanding the physical behavior of a structure, this is especially helpful
 as one can identify the problematic region directly by visualization.
 
+For a quick look from Python, the CSXCAD viewer shows HDF5 field dumps
+(``file_type=1``) as cutting planes or iso-surfaces next to the structure,
+see :ref:`concept_viewer`; ParaView opens the VTK dumps and offers far more
+analysis.
+
 We continue our total current density visualization example, introduced
 as an optional step in :ref:`concept_fielddump`. If the simulation finishes with
 field dump enabled, a series of `vtr` files (which is a type of the VTK
