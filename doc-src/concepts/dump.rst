@@ -167,7 +167,10 @@ Reading the results
 
 VTK dumps (``file_type=0``) open directly in :program:`ParaView`. HDF5 dumps
 (``file_type=1``) are read with :class:`openEMS.utilities.HDF5Dump` in Python
-or ``ReadHDF5Dump`` in Octave/Matlab; see :ref:`concept_dump_hdf5`.
+or ``ReadHDF5Dump`` in Octave/Matlab; see :ref:`concept_dump_hdf5`. The
+Python viewer shows HDF5 dumps next to the structure, as cutting planes or
+iso-surfaces (:ref:`concept_viewer`), and ``openems-view`` lists every dump
+of a finished simulation.
 
 .. seealso::
 

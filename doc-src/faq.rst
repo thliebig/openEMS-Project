@@ -105,8 +105,8 @@ all, or fewer than two lines exist in at least one axis, so there are no
 intervals between lines and hence no Yee cells to simulate.
 
 Check that mesh lines have been defined in all three axes before calling
-``WriteOpenEMS`` / ``RunOpenEMS``. Visualising the structure with
-AppCSXCAD beforehand is a quick sanity check.
+``WriteOpenEMS`` / ``RunOpenEMS``. Visualising the structure beforehand
+(:ref:`concept_viewer`, or AppCSXCAD) is a quick sanity check.
 
 Note that a unit mismatch or a structure placed outside the mesh
 boundary does **not** produce this error — those cases still result in

@@ -65,6 +65,19 @@ The output should be similar to:
      --------------------------------------------------------------------
     [...]
 
+Python viewer
+----------------------
+
+With ``vtk`` installed in the Python environment (see :ref:`concept_viewer`),
+``csxcad-view`` shows a structure file, or writes a picture of it without a
+window:
+
+.. code-block:: console
+
+    $ source ~/opt/openEMS/venv/bin/activate
+    $ csxcad-view --help
+    $ csxcad-view simulation.xml
+
 AppCSXCAD executable
 ----------------------
 

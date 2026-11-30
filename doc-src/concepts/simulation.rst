@@ -65,6 +65,20 @@ respective solution.
 * :ref:`unused_excite`
 * :ref:`voltage_integral_error`
 
+Watching and Controlling a Run
+------------------------------
+
+``Run(Sim_Path, control='window')`` runs the simulation in a child process
+and shows it in a window: the output above, the progress and the energy decay
+against the end criteria. *Stop* ends the run with the results so far written,
+*Kill* ends it at once, and the end criteria and the max. number of timesteps
+can be changed while it runs, e.g. when the window warns that the decay will
+not reach the end criteria in time. ``control='process'`` does the same in the
+console, where Ctrl-C stops and a second Ctrl-C kills. The environment
+variable ``OPENEMS_RUN_CONTROL`` switches every script, ``openems-run`` runs an
+XML file, and Octave's ``RunOpenEMS`` takes ``Settings.RunControl``. See
+:ref:`python_run`.
+
 Solver Options
 ----------------
 
@@ -107,7 +121,8 @@ lists what the installed version supports.
    * - ``--debug-material``, ``--debug-PEC``
      - Write the material and metal distribution *as discretized* to VTK
        files — the most direct way to see what the mesh actually made of the
-       model.
+       model. ``openems-view`` shows the metal edges (``PEC_dump.vtp``) next
+       to the structure, see :ref:`concept_viewer`; ParaView opens them too.
    * - ``--debug-boxes``, ``--debug-operator``, ``--debug-CSX``
      - Write probe/dump boxes, the operator, and the parsed geometry to file.
    * - ``--showProbeDiscretization``

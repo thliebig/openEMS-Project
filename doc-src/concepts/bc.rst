@@ -187,7 +187,7 @@ Two kinds of Absorbing Boundary Conditions are implemented in openEMS.
    .. important::
       In openEMS, ``PML_8`` is commonly used, meaning the nearest 8 mesh lines
       of the simulation box are dedicated to the PML. This is an assumption made
-      by the simulator and not visible in AppCSXCAD. Ensure your structures do not
+      by the simulator and not visible in the viewers. Ensure your structures do not
       overlap with edge cells (unless intentionally terminating a region with
       the PML). As a rule of thumb, keep radiating structures at a distance of
       :math:`\lambda / 4` from PML, as intrusion of evanescent waves (fringe

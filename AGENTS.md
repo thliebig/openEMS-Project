@@ -108,6 +108,14 @@ cd openEMS/.github/smoketests/python && python3 MSL_NotchFilter.py
 Deeper suites live in the submodules (`openEMS/TESTSUITE/`,
 `CSXCAD/python/tests/`) and are described in their own `AGENTS.md`.
 
+To look at a structure or a result instead of reasoning about coordinates,
+use the viewer: `csxcad-view model.xml --describe` and `--png`/`--views`
+for a structure (see the Viewer section of `CSXCAD/AGENTS.md`),
+`openems-view <sim_path>` for a finished simulation, its fields and figures
+(see `openEMS/AGENTS.md`); both work headless. `openems-run --json
+<file.xml>` runs a simulation and reports its progress as JSON lines, and
+takes commands such as a new end criteria on its stdin.
+
 CI (`.github/workflows/ci.yml`) covers Linux from AlmaLinux 8 to Alpine, macOS on
 ARM and FreeBSD, each with both `--python-venv-mode=disable` and a venv install.
 A change to `update_openEMS.sh` or to dependency handling affects all of them —
