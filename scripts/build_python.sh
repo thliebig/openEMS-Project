@@ -135,6 +135,20 @@ function build_python_extension {
   cd -
 }
 
+function install_matplotlib {
+  local use_network="$1"
+
+  # The tutorials plot with matplotlib, CSXCAD and openEMS do not require it.
+  # Only into a venv: from PyPI next to the distro's own packages it can
+  # clash (openEMS#165); without network it must come from the distro.
+  local in_venv; in_venv=$(python3 -c "import sys; print(int(sys.prefix != sys.base_prefix))")
+  if [ "$use_network" == "auto" ] && [ "$in_venv" -eq 1 ]; then
+    if ! run_pip install matplotlib; then
+      echo "WARNING: matplotlib could not be installed, the tutorials need it"
+    fi
+  fi
+}
+
 function parse_args {
   while true; do
     # "+x" checks whether the variable is unset (not just empty), needed
@@ -311,3 +325,5 @@ export OPENEMS_INSTALL_PATH="$CPP_INSTALL_DIR"
 for ext in "${PYTHON_EXT[@]}"; do
   build_python_extension "$PYTHON_VENV_MODE" "$PYTHON_USE_NETWORK" "$ext"
 done
+
+install_matplotlib "$PYTHON_USE_NETWORK"

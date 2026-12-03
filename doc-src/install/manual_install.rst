@@ -61,6 +61,9 @@ If the C++ CSXCAD library and openEMS field solver were both installed into
     cd openEMS-Project/openEMS/python
     pip3 install .
 
+    # the tutorials plot with matplotlib (CSXCAD/openEMS do not need it)
+    pip3 install matplotlib
+
 Replace ``$HOME/opt/openEMS`` with the path prefix to CSXCAD/openEMS.
 Both projects should be installed to the same prefix (installation
 to different prefixes are unsupported and untested).
@@ -230,6 +233,9 @@ have already been set, and a ``venv`` has been activated, run:
     # build and install openEMS Python extension
     cd openEMS-Project/openEMS/python
     pip3 install .
+
+    # the tutorials plot with matplotlib (CSXCAD/openEMS do not need it)
+    pip3 install matplotlib
 
 When installing packages inside a ``venv``, avoid using ``--user`` because
 it doesn't respect the activated ``venv``, effectively undoing it.
