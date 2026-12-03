@@ -215,8 +215,11 @@ A finished simulation
 ---------------------
 
 ``Run()`` leaves the setup in the simulation path, so ``openems-view`` shows
-a finished simulation again without its script: the structure, the field
-dumps (as hidden items to switch on) and the figures the script showed.
+a finished simulation again without its script: the structure, the figures
+and the 3D items the script showed with them (``Results.Show()`` stores both,
+the items with their settings and the view of the window), and the other
+field dumps as hidden items to switch on. An item whose file is gone, e.g.
+the far field after a cleanup, is left out.
 
 .. code-block:: console
 
