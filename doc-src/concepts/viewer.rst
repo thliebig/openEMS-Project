@@ -10,14 +10,20 @@ the structure. The Python interface of CSXCAD has a viewer for that,
 ``CSXCAD.Viewer``, and openEMS adds its field results to it.
 
 The viewer needs VTK; with PySide6 as well it opens a window with toolbars,
-a structure tree and settings, otherwise a plain VTK window. Install both
-into the Python environment of CSXCAD and openEMS, e.g. the ``venv`` of
-``update_openEMS.sh --python`` (see :ref:`pyinstall`):
+a structure tree and settings, otherwise a plain VTK window. The Python
+tutorials, ``openems-view`` and ``Results.Show()`` use it.
+``update_openEMS.sh --python`` installs both into its ``venv`` (see
+:ref:`pyinstall`); only a simulation runs without them, e.g. on a cluster.
+Where the install script could not (no network, no wheels for the
+platform), install them into the Python environment of CSXCAD and openEMS:
 
 .. code-block:: console
 
     $ source ~/opt/openEMS/venv/bin/activate
     $ pip3 install vtk PySide6
+
+``pip install ./openEMS/python[gui]`` does the same for an install from the
+sources (``[viewer]``: vtk only).
 
 .. figure:: images/viewer_patch.png
     :width: 60%

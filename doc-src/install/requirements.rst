@@ -59,9 +59,10 @@ The following list shows the minimum dependency versions supported by openEMS
   * Qt 4
   * VTK's Qt must be linked to the same Qt version as QCSXCAD/AppCSXCAD.
 
-* For the Python viewer (:ref:`concept_viewer`): the ``vtk`` and ``PySide6``
-  Python packages, installed with ``pip`` into the Python environment of
-  CSXCAD; no VTK or Qt development packages.
+* For the Python viewer (:ref:`concept_viewer`), which the Python tutorials
+  use: the ``vtk`` and ``PySide6`` Python packages, installed with ``pip``
+  into the Python environment of CSXCAD (``update_openEMS.sh --python`` does
+  it); no VTK or Qt development packages.
 
 .. _install_deps_script:
 
