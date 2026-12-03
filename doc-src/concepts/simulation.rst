@@ -69,11 +69,15 @@ Watching and Controlling a Run
 ------------------------------
 
 ``Run(Sim_Path, control='window')`` runs the simulation in a child process
-and shows it in a window: the output above, the progress and the energy decay
-against the end criteria. *Stop* ends the run with the results so far written,
-*Kill* ends it at once, and the end criteria and the max. number of timesteps
-can be changed while it runs, e.g. when the window warns that the decay will
-not reach the end criteria in time. ``control='process'`` does the same in the
+and shows it in a window: the progress, and in tabs the output, the energy
+decay against the end criteria, and the port voltages and currents (any time
+domain probe) as they are written. *Stop* ends the run with the results so far
+written, *Kill* ends it at once, and the end criteria and the max. number of
+timesteps can be changed while it runs (on *Apply*), e.g. when the window
+warns that the decay will not reach the end criteria in time. With a
+viewer, ``Run(Sim_Path, viewer=v)``, the run shows in a dock of the viewer's
+window next to the structure, and the results the script adds afterwards show
+up in the same window, as the Python tutorials do. ``control='process'`` does the same in the
 console, where Ctrl-C stops and a second Ctrl-C kills. The environment
 variable ``OPENEMS_RUN_CONTROL`` switches every script, ``openems-run`` runs an
 XML file, and Octave's ``RunOpenEMS`` takes ``Settings.RunControl``. See
