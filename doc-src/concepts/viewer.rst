@@ -199,13 +199,17 @@ of the curve for a curve row. They are part of the view as well, and for a
 ``Results`` figure they change its description, which ``Results.Write()``
 stores.
 
-Seven Python tutorials show their fields this way after simulating, with
+Eleven Python tutorials show their fields this way after simulating, with
 their figures as tabs (switch it off with ``SHOW_FIELDS=0``): the patch
-antenna its far field and the field below the patch, the rectangular
-waveguide an animated field, the circular waveguide the time-domain field
-as arrows, the notch filter the pulse below its traces, the horn its wave
-fronts and far field, the conical horn its far field and the dipole the
-SAR.
+antenna its far field and the field below the patch, the bent patch the
+current on it and its far field, the helix its far field, the rectangular
+waveguide an animated field, the circular waveguide the time-domain field as
+arrows, the notch filter the pulse below its traces, the horn its wave
+fronts and far field, the conical horn its far field (and the TE11 mode of
+its feed, to tick in the tree), the dipole the SAR in the phantoms and its
+far field, the MRI loop coil the SAR in the body, and the sphere the shape
+of its scattered field. A far-field transformation or SAR averaging that
+takes a while shows its progress in the status bar meanwhile.
 
 A finished simulation
 ---------------------
