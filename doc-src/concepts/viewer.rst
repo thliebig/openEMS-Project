@@ -112,8 +112,9 @@ script that checks a structure:
     print(v.Describe('text'))           # properties, sizes and mesh statistics
 
 With ``CSXCAD_VIEWER_OUTPUT=<dir>`` set, every ``Show()`` writes these images
-into ``<dir>`` instead of opening a window, so a script can be checked
-headless without changing it.
+into ``<dir>`` instead of opening a window, with the summary as JSON and each
+figure as PNG and its values as JSON, so a script can be checked headless
+without changing it.
 
 From the command line, ``csxcad-view`` opens an XML file written by
 ``Write2XML()``, or by an openEMS simulation, which contains the structure:
@@ -225,7 +226,7 @@ the far field after a cleanup, is left out.
 
     $ openems-view /tmp/Simp_Patch
     $ openems-view /tmp/Simp_Patch --describe          # items, figures, settings
-    $ openems-view /tmp/Simp_Patch --figures figures/   # the figures as PNG
+    $ openems-view /tmp/Simp_Patch --figures figures/   # the figures as PNG, their values as JSON
 
 It takes the view options of ``csxcad-view``, so images of fields are made
 from the command line too. After a run with ``--debug-PEC``
@@ -239,9 +240,16 @@ simulation too.
     $ openems-view /tmp/Simp_Patch --png pec.png --set isolate=type:Metal \
           --set 'visible={"results/debug/PEC_dump.vtp": true}'
 
+Next to each PNG, ``--figures`` writes the values of the figure as JSON
+(``ViewFigure.GetData()``): its curves, lines and maps as plotted, with the
+axis labels and scales, for a script or an agent to read the numbers rather
+than the image.
+
 ``openems-view /tmp/Simp_Patch --run`` runs the simulation first, in a dock
-of the window, and shows its field dumps and figures when it ends; see
-:ref:`python_run`.
+of the window, and shows its field dumps and figures when it ends. A run
+going on in the simulation path, e.g. one started with ``openems-run
+--detach``, shows in that dock the same way, and closing the window leaves it
+running; see :ref:`python_run`.
 
 Exports
 -------
