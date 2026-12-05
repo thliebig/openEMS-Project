@@ -53,6 +53,8 @@ The following list shows the minimum dependency versions supported by openEMS
 * CMake 3.0
 * A C++17 compiler, e.g. GCC 8
 * Boost 1.55
+* Cython 3.0, for the Python modules; with network access, ``pip`` fetches
+  it by itself to build them
 * For :program:`AppCSXCAD` only:
 
   * VTK 6.0
@@ -226,6 +228,9 @@ AlmaLinux
                        python3-Cython python3-numpy python3-h5py \
                        python3-matplotlib
 
+  AlmaLinux 8 and 9 ship a Cython older than 3.0; there, install Cython with
+  ``pip3 install --user 'cython>=3.0'`` instead of ``python3-Cython``.
+
 - To use ParaView to visualize simulation results (recommended):
 
   .. code-block:: bash
@@ -277,8 +282,13 @@ Debian/Ubuntu
 
   .. code-block:: bash
 
-      sudo apt-get install python3-setuptools python3-setuptools-scm \
+      sudo apt-get install python3-setuptools python3-setuptools-scm cython3 \
                            python3-numpy python3-matplotlib python3-h5py
+
+  Debian 12 and Ubuntu 22.04 ship a Cython older than 3.0; there, install
+  Cython with ``pip`` instead of ``cython3``: on Debian 12 with
+  ``pip3 install --user --break-system-packages 'cython>=3.0'``, on
+  Ubuntu 22.04 with ``pip3 install --user 'cython>=3.0'``.
 
 - To use ParaView to visualize simulation results (recommended):
 

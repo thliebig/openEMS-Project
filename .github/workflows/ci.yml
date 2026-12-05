@@ -144,6 +144,17 @@ jobs:
             ./scripts/install_deps.sh --auto --python --with-ctb
           fi
 
+          # The CSXCAD Python module needs Cython 3.0 or newer; for the offline
+          # build, install it with pip where the distribution ships an older one
+          # (Debian oldstable, Ubuntu 22.04, AlmaLinux 8 and 9).
+          if ! python3 -c "import sys, Cython; sys.exit(int(Cython.__version__.split('.')[0]) < 3)"; then
+            pip_break=""
+            if pip3 install --help | grep -q break-system-packages; then
+              pip_break="--break-system-packages"
+            fi
+            pip3 install --user $pip_break "cython>=3.0"
+          fi
+
           # iproute: used for network namespace isolation in CI smoke tests
           if grep -q "ID=alpine" /etc/os-release; then
             apk add iproute2
