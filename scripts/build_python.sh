@@ -54,7 +54,7 @@ function create_python_venv {
 
   local pip_opts=()
   if [ "$venv_mode" == "site" ]; then
-    pip_opt+=( "--system-site-packages" )
+    pip_opts+=( "--system-site-packages" )
   fi
 
   # are we running inside a Python venv?
