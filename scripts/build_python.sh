@@ -149,6 +149,26 @@ function install_matplotlib {
   fi
 }
 
+function install_viewer {
+  local use_network="$1"
+
+  # The viewer of structures, fields and figures; the simulations run
+  # without it. Only into a venv with network, as matplotlib above.
+  local in_venv; in_venv=$(python3 -c "import sys; print(int(sys.prefix != sys.base_prefix))")
+  if [ "$use_network" != "auto" ] || [ "$in_venv" -ne 1 ]; then
+    echo "The viewer (CSXCAD.Viewer, openems-view) needs the Python packages vtk and"
+    echo "PySide6, installed only into a venv with network: pip3 install vtk PySide6"
+    return 0
+  fi
+
+  echo "Install the viewer's Python packages (vtk, PySide6) ... please wait"
+  if ! run_pip install vtk PySide6; then
+    echo "WARNING: vtk and PySide6 could not be installed, the viewer (CSXCAD.Viewer,"
+    echo "openems-view) is not available; the simulations run without it."
+    echo "Install them later with: pip3 install vtk PySide6"
+  fi
+}
+
 function parse_args {
   while true; do
     # "+x" checks whether the variable is unset (not just empty), needed
@@ -327,3 +347,4 @@ for ext in "${PYTHON_EXT[@]}"; do
 done
 
 install_matplotlib "$PYTHON_USE_NETWORK"
+install_viewer "$PYTHON_USE_NETWORK"

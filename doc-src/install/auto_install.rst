@@ -52,8 +52,10 @@ using Python with CSXCAD or openEMS.
         pip3 install scikit-rf
 
     The viewer for structures and results (:ref:`concept_viewer`) needs
-    ``vtk``, and ``PySide6`` for its window, installed the same way:
-    ``pip3 install vtk PySide6``.
+    ``vtk``, and ``PySide6`` for its window; the script installs them into
+    the ``venv`` (not with ``--python-use-network=disable``, and with a
+    warning where pip has none for the platform). Install them later the
+    same way: ``pip3 install vtk PySide6``.
 
 Customize Install
 ------------------
