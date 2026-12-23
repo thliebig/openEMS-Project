@@ -9,6 +9,9 @@ Read before changing anything:
 - [AI_POLICY.md](AI_POLICY.md) — disclosure, sign-off, responsibility, license, brevity.
 - [readme.md](readme.md) and [docs.openems.de](https://docs.openems.de) — what the project is.
 - The `AGENTS.md` of the submodule you are about to change.
+- Before you submit or review a change to one of these two, their review guide:
+  [openEMS](https://github.com/thliebig/openEMS/blob/master/.agents/skills/openems-review/SKILL.md),
+  [CSXCAD](https://github.com/thliebig/CSXCAD/blob/master/.agents/skills/csxcad-review/SKILL.md).
 
 ## What this repo is, and is not
 
