@@ -106,8 +106,8 @@ The control file is an XML document with a single root element ``<nf2ff>``.
      - Path to the output HDF5 result file.
    * - ``Center``
      - ``0 0 0``
-     - Phase centre of the antenna in simulation coordinates (same unit as
-       the mesh). Must lie inside the recording box.
+     - Phase centre of the antenna in simulation coordinates, but in metres,
+       not in drawing units. Must lie inside the recording box.
    * - ``Radius``
      - ``1``
      - Radius of the far-field sphere in metres. Used only for scaling the
@@ -335,7 +335,7 @@ read directly — provided the frequency, theta, and phi arrays match.
 the ``_nf2ff`` Cython extension.  It constructs an ``_nf2ff._nf2ff`` object,
 feeds it the surface HDF5 files with ``AnalyseFile``, and writes the result
 with ``Write2HDF5``.  No XML file or external binary process is involved.
-The ``read_cached`` parameter (default ``False``) controls whether an existing
+The ``read_cached`` parameter (default ``True``) controls whether an existing
 result file is reused.
 
 .. seealso::
