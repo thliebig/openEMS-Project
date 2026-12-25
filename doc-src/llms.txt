@@ -1,0 +1,63 @@
+# openEMS
+
+> openEMS is a free electromagnetic field solver (3D full-wave, EC-FDTD method) for antennas, RF/microwave circuits, waveguides, radar and SAR. A simulation is a script, in Python or in Octave/Matlab. The library CSXCAD describes the geometry, the materials and the mesh; openEMS adds ports, excitation and boundary conditions, runs the simulation and evaluates the results.
+
+Both interfaces offer the same concepts under similar names, e.g. `AddMetal`, `AddBox`, `AddLumpedPort`. In Python, `help(CSXCAD)` explains the geometry model.
+
+CSXCAD also works on its own, without openEMS: `pip install CSXCAD` installs it with everything it needs. It builds and checks geometry and reads and writes the XML files; it does not simulate.
+
+Order of a simulation script: create the solver with its end criterion, set the excitation and the boundary conditions, create the CSXCAD structure and link it to the solver (Python: `SetCSX`), add properties and their primitives, add ports, complete the mesh, run, then evaluate the ports. Start from the tutorial closest to the task instead of an empty file.
+
+What commonly goes wrong:
+
+- Installation: `pip install openEMS` installs an empty placeholder. Build from source with `update_openEMS.sh --python`, or use the Windows package.
+- Units: coordinates and lengths are in drawing units, set with `mesh.SetDeltaUnit(1e-3)` for mm; the default is metres. Frequencies are in Hz, times in s, `kappa` in S/m. The `center` of the far-field calculation (`CalcNF2FF`) is in metres, its angles are in degrees in Python and in radians in Octave/Matlab.
+- Mesh resolution: cells of at most a tenth of the shortest wavelength, in the material with the highest permittivity, and neighbouring cells that differ by a factor of 1.5 at most. The smallest cell sets the timestep, so a single tiny cell makes the whole simulation slow.
+- Flat metal: a metal sheet without thickness needs a mesh line exactly in its plane, otherwise it is ignored ("unused primitive"). Lines at the edges of metal follow the 1/3-2/3 rule; in Python `AddEdges2Grid(dirs='xy', properties=metal, metal_edge_res=...)` adds them, without `metal_edge_res` they are right on the edge.
+- Ports need mesh lines at their position as well.
+- Priorities: where primitives overlap, the one with the higher `priority` wins. Give metal a higher one than the substrate it lies on.
+- Boundaries: the default is `PEC`, a closed metal box. Antennas need `MUR` or `PML_8` on all open sides, and a PML at least a quarter wavelength away from the structure, or the simulation can become unstable.
+- Losses: `kappa` is a constant conductivity, so a loss tangent converted to it is exact at one frequency only. For thin copper use `AddConductingSheet`, not a material with a thickness of a few micrometres.
+- S-parameters: a run excites one port and gives one column of the matrix. For the full matrix, run once per port, with a new setup each time.
+- Before a long run, check the model in AppCSXCAD and read the warnings of the setup.
+
+## Get started
+
+- [Install](https://docs.openems.de/en/latest/install/index.html): requirements, building from source, Windows and FreeBSD packages, Python and Octave setup
+- [Python tutorials](https://docs.openems.de/en/latest/python/openEMS/Tutorials/index.html): complete scripts for transmission lines, waveguides, antennas, radar cross section and SAR
+- [Octave/Matlab tutorials](https://docs.openems.de/en/latest/octave/Tutorials/index.html): the same for Octave and Matlab
+- [Parallel plate waveguide](https://docs.openems.de/en/latest/python/openEMS/Tutorials/Parallel_Plate_Waveguide.html): the shortest complete simulation
+- [Simple patch antenna](https://docs.openems.de/en/latest/python/openEMS/Tutorials/Simple_Patch_Antenna.html): lumped port, S11 and far field, a good template for antennas
+- [Microstrip notch filter](https://docs.openems.de/en/latest/python/openEMS/Tutorials/MSL_NotchFilter.html): microstrip ports and S-parameters, a good template for planar circuits
+- [FAQ](https://docs.openems.de/en/latest/faq.html): unused primitives, simulations that are slow, unstable or never end
+
+## Concepts
+
+- [Mesh](https://docs.openems.de/en/latest/concepts/mesh.html): units, resolution, smoothing, 1/3-2/3 rule
+- [Properties](https://docs.openems.de/en/latest/concepts/properties.html): metal, conducting sheet, materials, anisotropy, weighting functions
+- [Primitives](https://docs.openems.de/en/latest/concepts/primitives.html): boxes, cylinders, polygons, polyhedra, transformations, priorities
+- [Ports](https://docs.openems.de/en/latest/concepts/ports.html): lumped, microstrip, stripline, coplanar, coaxial and waveguide ports
+- [Signals](https://docs.openems.de/en/latest/concepts/signals.html): Gaussian pulse, sine and custom excitation signals
+- [Boundary conditions](https://docs.openems.de/en/latest/concepts/bc.html): PEC, PMC, MUR, PML
+- [Simulation](https://docs.openems.de/en/latest/concepts/simulation.html): end criterion, solver options, warnings and what to do about them
+- [Field dumps](https://docs.openems.de/en/latest/concepts/dump.html): fields in time and frequency domain, as VTK or HDF5
+- [Far field](https://docs.openems.de/en/latest/concepts/nf2ff.html): near-field to far-field transformation, directivity
+- [All concepts](https://docs.openems.de/en/latest/concepts/index.html): also dispersive materials, lumped elements, SAR and cylindrical meshes
+
+## Results
+
+- [S-parameters](https://docs.openems.de/en/latest/postproc/sparams.html): from port data to S-parameters and Touchstone files
+- [Post-processing](https://docs.openems.de/en/latest/postproc/index.html): scikit-rf, SignalIntegrity, ParaView, Qucs
+
+## API reference
+
+- [CSXCAD Python](https://docs.openems.de/en/latest/python/CSXCAD/CSXCAD_API.html): structure, properties, primitives, mesh
+- [openEMS Python](https://docs.openems.de/en/latest/python/openEMS/openEMS_API.html): solver, ports, far field, SAR
+- [CSXCAD Octave/Matlab](https://docs.openems.de/en/latest/octave/CSXCAD/index.html): geometry, materials, mesh
+- [openEMS Octave/Matlab](https://docs.openems.de/en/latest/octave/openEMS/index.html): solver, ports, evaluation
+
+## Optional
+
+- [Changelog](https://docs.openems.de/en/latest/changelog/index.html): what changed between versions, for scripts written for an older one
+- [Source code](https://github.com/thliebig/openEMS-Project): the project with its submodules
+- [Discussions](https://github.com/thliebig/openEMS-Project/discussions): questions and answers from users
