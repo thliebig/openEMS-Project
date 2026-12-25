@@ -41,6 +41,9 @@ ideal conductor that can’t be penetrated by electric field lines.
 If resistive losses are unimportant, one can use PEC rather than a realistic
 material model for simplicity and efficiency.
 
+Thin, curved or tilted metal can get gaps on a coarse mesh. How to avoid them is
+described in :ref:`concept_seamless_metal`.
+
 Example
 """""""
 

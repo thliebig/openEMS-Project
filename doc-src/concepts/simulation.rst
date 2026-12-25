@@ -245,7 +245,8 @@ plates::
 
 .. important::
    A zero-thickness plate must cross or align exactly with at least one mesh
-   line, otherwise it can't be simulated.
+   line, otherwise it can't be simulated. The exception is
+   :ref:`seamless metal <concept_seamless_metal>`, which goes to the nearest one.
 
 .. _unused_excite:
 

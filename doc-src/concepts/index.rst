@@ -22,6 +22,7 @@ underneath it to the results it writes out.
    modeling
    properties
    primitives
+   seamless_metal
    disc_material
    dispersive
    lumped

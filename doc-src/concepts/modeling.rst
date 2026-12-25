@@ -63,7 +63,8 @@ For example, a metal sheet with cylindrical holes can be achieved by
 creating a *metal* (or *thin conducting sheet*) property, and deriving
 a box primitive without holes. Then, create another *material*
 property with :math:`\epsilon_r = \mu_r = 1.0`, and deriving several
-cylinder primitives with higher *priorities*.
+cylinder primitives with higher *priorities*. Let the cylinders reach through
+the sheet, see :ref:`concept_seamless_metal`.
 
 .. tip::
    Primitives tell the simulation where objects are, properties tell the

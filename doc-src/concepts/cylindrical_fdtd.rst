@@ -29,7 +29,8 @@ benefits from it: because mesh lines run exactly along :math:`\rho` and
 independent of resolution. The gain is specific to curved or rotationally
 symmetric features — it doesn't help (and isn't meant to help) with
 axis-misaligned rectilinear geometry, which stair-steps in a cylindrical
-mesh just as it would in a Cartesian one.
+mesh just as it would in a Cartesian one. How such metal keeps a closed surface is
+described in :ref:`concept_seamless_metal`.
 
 The Origin Singularity
 -------------------------
