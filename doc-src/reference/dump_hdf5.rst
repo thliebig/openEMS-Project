@@ -36,6 +36,13 @@ Root attributes
    field datasets is then reversed (see `Axis order and legacy format`_
    below).
 
+``data_id``
+   Random ID (UUID, as text) that changes with every write of a dataset, also
+   within a run. Two files with the same ID hold the same data, so a script can
+   store the ID with its result and tell later whether the fields have changed.
+   It does not identify the file or the simulation. Absent in files of openEMS
+   v0.37 and older.
+
 Mesh group ``/Mesh``
 ---------------------
 

@@ -335,8 +335,10 @@ read directly — provided the frequency, theta, and phi arrays match.
 the ``_nf2ff`` Cython extension.  It constructs an ``_nf2ff._nf2ff`` object,
 feeds it the surface HDF5 files with ``AnalyseFile``, and writes the result
 with ``Write2HDF5``.  No XML file or external binary process is involved.
-The ``read_cached`` parameter (default ``True``) controls whether an existing
-result file is reused.
+With ``read_cached=True`` (the default) an existing result file is used again if
+it holds the requested frequencies, angles, radius, phase centre and mirrors, and
+if the files with the recorded fields are unchanged since.  Otherwise the far
+field is calculated again.
 
 .. seealso::
 
