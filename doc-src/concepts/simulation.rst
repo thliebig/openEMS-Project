@@ -218,20 +218,22 @@ Common Errors
 
 .. _unused_plate:
 
-Warning: Unused primitive (type: Box) detected in property: plate!
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Warning: Unused primitive: Box (ID: 0) of 'plate'!
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you see the following warnings in the simulation::
 
     Create FDTD engine (compressed SSE + multi-threading)
-    Warning: Unused primitive (type: Box) detected in property: plate!
-    Warning: Unused primitive (type: Box) detected in property: plate!
+    Warning: Unused primitive: Box (ID: 0) of 'plate'!
+    Warning: Unused primitive: Box (ID: 1) of 'plate'!
     Running FDTD engine... this may take a while... grab a cup of coffee?!?
     [@        4s] Timestep:         1666 || Speed:   71.4 MC/s (  416 TS/s) || Energy: ~6.79e-22 (-68.99dB)
     Time for 1666 iterations with 171500.00 cells : 4.00 sec
     Speed: 71.42 MCells/s
 
 It indicates the metal plates are not actually used in the simulation.
+openEMS v0.37 and older print it as ``Unused primitive (type: Box) detected in
+property: plate!``.
 
 This is likely a meshing problem. All CSXCAD structures must pass at least a
 single mesh line, including zero-thickness structures like thin metal plates.
@@ -250,13 +252,13 @@ plates::
 
 .. _unused_excite:
 
-Warning: Unused primitive (type: Box) detected in property: port_excite_1!
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Warning: Unused primitive: Box (ID: 3) of 'port_excite_1'!
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you see the following warnings in the simulation::
 
     Create FDTD engine (compressed SSE + multi-threading)
-    Warning: Unused primitive (type: Box) detected in property: port_excite_1!
+    Warning: Unused primitive: Box (ID: 3) of 'port_excite_1'!
     Running FDTD engine... this may take a while... grab a cup of coffee?!?
     [@        4s] Timestep:         1588 || Speed:   72.0 MC/s (  397 TS/s) || Energy: ~0.00e+00 (- 0.00dB)
     [@        8s] Timestep:         3882 || Speed:  104.0 MC/s (  573 TS/s) || Energy: ~0.00e+00 (- 0.00dB)

@@ -1073,6 +1073,17 @@ point. This way it is possible to create complicated shapes from the basic
 primitives by simply using primitives assigned to different materials and assign
 the priorities appropriately.
 
+Primitives that overlap or touch need different priorities. With equal ones it
+is not defined which of them counts, also in a face that they share, e.g.
+between two layers of a board. A trace with the priority of its substrate can be
+lost that way. openEMS warns about the first such pair it finds::
+
+    Warning: Box (ID: 0) of 'substrate' and Box (ID: 1) of 'copper' have the same priority 0 and share the point (0, 0, 1.6). Give them different priorities. There may be more such pairs.
+
+Give metals that overlap different priorities, too, even though there is no
+warning for them. Where a metal and a conducting sheet overlap, for example, the
+priority decides whether there is any loss.
+
 Exceptions:
 
 * Non-physical properties, such as dump boxes, probe boxes, etc.
