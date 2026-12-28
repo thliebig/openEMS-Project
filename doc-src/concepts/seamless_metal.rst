@@ -283,6 +283,22 @@ that reads:
 Give the source a higher priority than the metal to keep them. A source drawn *on*
 the metal always stays.
 
+The same holds for a :ref:`conducting sheet <concept_properties>`, with a message of
+its own:
+
+.. code-block:: text
+
+    Operator_Ext_SurfaceImpedance: the conductors take 12 edges of a source next to them
+
+The edges that the source keeps have no loss, there it gives its full voltage. A smooth
+flat sheet in a mesh plane is an exception: a source on it works against the resistance
+of the sheet, and is much weaker on a good conductor like copper. Use metal there, or
+set the sheet to seamless.
+
+An H-field source keeps all of its edges whatever the priorities are, without a message.
+But the part of it that is inside of the metal has no effect, also where seamless metal
+reaches further than drawn.
+
 Other Metal and Meshes
 ----------------------
 
