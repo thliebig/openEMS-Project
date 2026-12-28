@@ -183,10 +183,11 @@ In addition to the algorithmic requirements, a mesh should also satisfy the
 following technical requirements on alignments.
 
 #. **Zero Thickness Plane Alignment.** Zero-thickness 2D objects including
-   metal plates (:func:`AddMetal()`) and Thin Conducting Sheet
+   metal plates (:func:`AddMetal()`) and conducting sheets
    (:func:`AddConductingSheet()`) must align to an exact mesh line, otherwise
    these objects can't be simulated and will be ignored by the simulator. Only
-   :ref:`seamless metal <concept_seamless_metal>` goes to the nearest line by itself.
+   :ref:`seamless metal <concept_seamless_metal>` and rough conducting sheets go to the
+   nearest line by themselves.
 
 #. **Port Alignment.** On each axis, a port must either be one-dimensional
    and aligned to a mesh line, or two-dimensional and crosses (or overlaps)

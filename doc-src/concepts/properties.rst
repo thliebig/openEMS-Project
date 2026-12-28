@@ -4,7 +4,7 @@ Properties
 ============
 
 *Properties* define the material or simulation behaviors of geometrical
-shapes (known as *primitives*). A *property* can be a metal, a thin
+shapes (known as *primitives*). A *property* can be a metal, a
 conducting sheet, a dielectric material, a magnetic material, or a lumped
 element (resistor, capacitor, inductor).
 
@@ -67,28 +67,53 @@ Create a Perfect Electric Conductor named ``plate``:
       metal = csx.AddMetal('plate')
       # assign primitives via metal.AddBox(), metal.AddCylinder(), etc.
 
-Thin Conducting Sheet
------------------------
+Conducting Sheet
+----------------
 
-A thin conducting sheet is a simplified model of a resistive conductor,
-and is the standard choice for modeling resistive metal sheets, plates,
-and traces.
+A conducting sheet is a metal with losses, e.g. copper. It is the standard choice
+for traces, plates and walls whose loss counts. Despite its name it can have any
+shape: a flat sheet, a solid body, or a tilted or curved plate.
 
-Modeling thin metal sheets is challenging in FDTD. To capture effects like
-surface current (skin effect) requires an impractically high resolution mesh.
-Thus, thin conducting sheet treats the metal as a zero-thickness 2D plane.
-The resistive loss in metals is simulated using a simplified, behavioral model
-to "fit" the observed loss rather than the full physics.
+A mesh that resolves the skin effect is too fine for most models. Therefore the
+fields inside of the metal are not simulated. Its surface gets the resistance and
+the inductance of the skin effect instead.
+
+* **Conductivity** in S/m, e.g. 56e6 for copper.
+* **Thickness** in m, whatever the drawing unit is. It is for flat shapes, which have
+  none of their own, and for other metal that covers no *centre* of a mesh cell. So a
+  trace of 35 µm can be flat, or drawn up to half a cell above its mesh line. Metal
+  that covers the centre of a cell is solid: there the thickness as drawn counts.
+* **Roughness** in m, optional: the rms height of the surface (Rq), about 1.25 times Ra,
+  below 0.1 mm. It raises the loss at high frequencies, with the gradient model of
+  G. Gold and K. Helmreich (IEEE Trans. MTT, 2017). A flat trace can be rough as well.
+  Draw a rough *body* up to the top of its roughness, four times Rq above the mean
+  surface.
+
+Solid, tilted, curved and rough shapes are meshed like :ref:`seamless metal
+<concept_seamless_metal>`: each side goes to the nearest mesh plane. A smooth flat shape
+has to lie on a mesh line, and has a simpler model.
 
 .. important::
 
-   * A thin conducting sheet can only be used to create a zero-thickness
-     geometrical object, the created 3D shape (primitive) must degenerate
-     to a 2D plane (i.e. the same start and stop coordinates must be identical
-     on one axis, such as ``[-10, -10, 5], [10, 10, 5]`` for a XY plane at
-     ``z == 5``).
+   * **Narrow solid conductors:** the loss is that of the surface, so it is accurate
+     where the skin depth is small against the conductor. Otherwise a narrow
+     conductor has too little resistance: about 15 % for a skin depth of a tenth of
+     its thickness, a third for half of it. Use a `General Material`_ with
+     ``kappa`` and a few cells across there. Wide traces are hardly affected.
 
-   * Surface roughness modeling is currently not supported.
+   * **Thin walls:** metal that covers no centre of a mesh cell has the same field on
+     both sides. If there is a field on one side only, e.g. at the wall of a waveguide,
+     draw it at least one cell thick, or its loss is half of what it should be.
+
+   * **Smooth flat sheets at low frequency** can have too much resistance, below about
+     1/50 of the highest frequency of the excitation. For copper of 35 µm and an
+     excitation up to 10 GHz it is 1.6 times too high at 100 MHz. Set the sheet to
+     *seamless* if you need such a wide band, it then has the same model as a solid
+     conductor.
+
+   * **No loss at all**, like a perfect conductor: without a conductivity, as a flat
+     shape without a thickness, as a line or a curve, inside of an absorbing boundary,
+     on the axis of a cylindrical mesh, or if the excitation has no highest frequency.
 
 Example
 """""""
@@ -96,10 +121,9 @@ Example
 It's added by the :func:`AddConductingSheet` method in Matlab/Octave, or by the
 :meth:`~CSXCAD.ContinuousStructure.AddConductingSheet` method in Python.
 
-The following example creates a thin conducting sheet material named
-``copper_foil``, with a conductivity of 59.6e6 S/m and a simulated thickness
-of 35 µm (the shape created from it must be a 2D plane with zero thickness).
-This is typical for a 1-oz circuit board:
+The following example creates a conducting sheet named ``copper_foil``, with a
+conductivity of 59.6e6 S/m and a thickness of 35 µm. This is typical for a 1-oz
+circuit board:
 
 .. tabs::
 
@@ -107,6 +131,8 @@ This is typical for a 1-oz circuit board:
 
       csx = InitCSX();
       csx = AddConductingSheet(csx, 'copper_foil', 59.6e6, 35e-6);
+      % the same with a rough surface, 1 µm rms
+      csx = AddConductingSheet(csx, 'rough_foil', 59.6e6, 35e-6, 'Roughness', 1e-6);
       % assign primitives via AddBox(), AddCylinder(), etc.
 
    .. code-tab:: python
@@ -114,6 +140,8 @@ This is typical for a 1-oz circuit board:
       import CSXCAD
       csx = CSXCAD.ContinuousStructure()
       sheet = csx.AddConductingSheet('copper_foil', conductivity=59.6e6, thickness=35e-6)
+      # the same with a rough surface, 1 µm rms
+      rough = csx.AddConductingSheet('rough_foil', conductivity=59.6e6, thickness=35e-6, roughness=1e-6)
       # assign primitives via sheet.AddBox(), sheet.AddCylinder(), etc.
 
 General Material

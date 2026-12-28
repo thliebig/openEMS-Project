@@ -286,8 +286,9 @@ the metal always stays.
 Other Metal and Meshes
 ----------------------
 
-* A :ref:`conducting sheet <concept_properties>` cannot be seamless. openEMS warns if
-  one is set to it, and treats it like normal metal.
+* A :ref:`conducting sheet <concept_properties>` needs closed faces for its loss, so
+  it is always meshed like seamless metal. The exception is a smooth flat sheet in a
+  mesh plane, unless it or the whole simulation is set to seamless.
 * On a :ref:`cylindrical mesh <concept_cylindrical_fdtd>` a round wall around the axis
   lies on mesh lines, and both rules are exact. Everything flat or straight is
   curved as seen from this mesh, there seamless metal closes the walls.

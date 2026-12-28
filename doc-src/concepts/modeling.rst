@@ -50,7 +50,7 @@ such as a Curve, a Polygon, a Box, or a Sphere.
 
 *Properties* are always created before *Primitives* to give physical
 meanings to the created objects. A *property* can represent
-an ideal or imperfect material such as a metal, a thin conducting sheet,
+an ideal or imperfect material such as a metal, a conducting sheet,
 a dielectric material, a magnetic material, a lumped circuit component
 (resistor, capacitor, inductor), etc. Non-physical simulation entities
 are also *properties*, such as excitation sources, probes, and field
@@ -60,7 +60,7 @@ More complex structures can be created by combining various *primitives*.
 If the same position contains overlapping *primitives*, the primitive
 with the highest *priority* takes effect.
 For example, a metal sheet with cylindrical holes can be achieved by
-creating a *metal* (or *thin conducting sheet*) property, and deriving
+creating a *metal* (or *conducting sheet*) property, and deriving
 a box primitive without holes. Then, create another *material*
 property with :math:`\epsilon_r = \mu_r = 1.0`, and deriving several
 cylinder primitives with higher *priorities*. Let the cylinders reach through
