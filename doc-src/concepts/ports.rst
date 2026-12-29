@@ -762,7 +762,7 @@ object provides the following results:
      - Frequency
      - Accepted power (incident - reflected)
    * - ``ut.time``
-     - ``u_data.ui_time[0]``
+     - ``u_time``
      - Time
      - Time of the voltage samples
    * - ``ut.tot``
@@ -778,7 +778,7 @@ object provides the following results:
      - Time
      - Reflected voltage
    * - ``it.time``
-     - ``i_data.ui_time[0]``
+     - ``i_time``
      - Time
      - Time of the current samples
    * - ``it.tot``
@@ -807,7 +807,7 @@ In Python, a transmission line port stores the extracted line impedance in
 
   **Incident and reflected signals.** In Matlab/Octave, only the total time-domain port
   voltage and current are given, while their incident and reflected components are not.
-  Python only provides them for a scalar reference impedance. For a scalar
+  Python only provides them for a real, scalar reference impedance. For such a
   reference impedance, they can be calculated using the following expressions::
 
       ut_inc = 0.5 * (port.ut.tot + port.it.tot * port.ZL_ref);
@@ -872,8 +872,8 @@ measurement plane of a transmission line port can be moved afterwards with
       zin = port[0].uf_tot / port[0].if_tot
 
       plt.figure()
-      plt.plot(port[0].u_data.ui_time[0], port[0].ut_tot, 'k-', label='input voltage')
-      plt.plot(port[1].u_data.ui_time[0], port[1].ut_tot, 'r--', label='output voltage')
+      plt.plot(port[0].u_time, port[0].ut_tot, 'k-', label='input voltage')
+      plt.plot(port[1].u_time, port[1].ut_tot, 'r--', label='output voltage')
       plt.grid()
       plt.legend()
       plt.xlabel('time (s)')

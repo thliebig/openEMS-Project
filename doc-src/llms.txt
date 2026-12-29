@@ -2,11 +2,11 @@
 
 > openEMS is a free electromagnetic field solver (3D full-wave, EC-FDTD method) for antennas, RF/microwave circuits, waveguides, radar and SAR. A simulation is a script, in Python or in Octave/Matlab. The library CSXCAD describes the geometry, the materials and the mesh; openEMS adds ports, excitation and boundary conditions, runs the simulation and evaluates the results.
 
-Both interfaces offer the same concepts under similar names, e.g. `AddMetal`, `AddBox`, `AddLumpedPort`. In Python, `help(CSXCAD)` explains the geometry model.
+Both interfaces offer the same concepts under similar names, e.g. `AddMetal`, `AddBox`, `AddLumpedPort`. In Python, `help(CSXCAD)` explains the geometry model and `help(openEMS)` how a simulation script is put together; printing the solver, a port or a far-field result shows what is set.
 
 CSXCAD also works on its own, without openEMS: `pip install CSXCAD` installs it with everything it needs. It builds and checks geometry and reads and writes the XML files; it does not simulate.
 
-Order of a simulation script: create the solver with its end criterion, set the excitation and the boundary conditions, create the CSXCAD structure and link it to the solver (Python: `SetCSX`), add properties and their primitives, add ports, complete the mesh, run, then evaluate the ports. Start from the tutorial closest to the task instead of an empty file.
+Order of a simulation script: create the solver with its end criterion, set the excitation and the boundary conditions, create the CSXCAD structure and link it to the solver (Python: `SetCSX`), add properties and their primitives, complete the mesh, add ports (most look up mesh lines), run, then evaluate the ports. Start from the tutorial closest to the task instead of an empty file.
 
 What commonly goes wrong:
 

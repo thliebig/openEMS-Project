@@ -15,7 +15,8 @@ Setup overview
 --------------
 
 #. Surround the antenna with a virtual box of six E/H field dump surfaces
-   using ``CreateNF2FFBox`` (Octave) or :class:`openEMS.nf2ff.nf2ff` (Python).
+   using ``CreateNF2FFBox`` (Octave/Matlab) or
+   :meth:`~openEMS.openEMS.CreateNF2FFBox` (Python).
    Each surface records the tangential fields during the FDTD run.
 #. After the simulation, call ``CalcNF2FF`` (Octave) or
    ``nf2ff.CalcNF2FF`` (Python) to run the transformation.

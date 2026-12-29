@@ -179,13 +179,14 @@ output:
 .. code-block:: console
 
     $ cd / && python3 -c "import CSXCAD; print(CSXCAD.ContinuousStructure())"
-    <CSXCAD.CSXCAD.ContinuousStructure object at 0x7f5957943fd0>
+    ContinuousStructure(properties=0, primitives=0, grid=0x0x0, unit=1)
+      CSRectGrid(x=0 lines, y=0 lines, z=0 lines, unit=1)
 
     $ cd / && python3 -c "import CSXCAD; print(CSXCAD.__version__)"
     0.7.0
 
     $ cd / && python3 -c "import openEMS; print(openEMS.openEMS())"
-    <openEMS.openEMS.openEMS object at 0x7f47f8dffb20>
+    openEMS()
 
     $ cd / && python3 -c "import openEMS; print(openEMS.__version__)"
     0.37.0

@@ -21,6 +21,10 @@ from sphinx.util import logging as sphinx_logging
 
 logger = sphinx_logging.getLogger(__name__)
 
+# Document the compiled Python modules themselves: Sphinx would otherwise run
+# their .pyi type stubs in their place, which are for type checkers.
+os.environ['SPHINX_AUTODOC_IGNORE_NATIVE_MODULE_TYPE_STUBS'] = '1'
+
 
 # find the the parent documentation directory in absolute path
 import pathlib
