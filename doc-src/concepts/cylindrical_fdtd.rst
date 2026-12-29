@@ -93,8 +93,8 @@ openEMS; a few areas need extra care:
   (coax lines, circular waveguide modes) need explicit :math:`\rho, \alpha`
   expressions rather than reusable Cartesian mode profiles, see
   :ref:`concept_fparser`.
-* **Ports.** Only some port types are cylindrical-mesh aware; the circular
-  waveguide port is one, see the
+* **Ports.** Only some port types are cylindrical-mesh aware, among them the
+  lumped port and the circular waveguide port, see the
   :ref:`circular waveguide tutorial <octave_tutorial_circ_waveguide>` and
   :ref:`concept_ports`.
 * **Structure.** The mesh is still fundamentally a 2D radial/axial profile
