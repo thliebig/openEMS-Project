@@ -8,6 +8,8 @@
 #   pacman  Arch Linux, Manjaro, EndeavourOS, Garuda
 #   brew    macOS (Homebrew)
 #   pkg     FreeBSD
+# A distribution that names one of these in ID_LIKE of /etc/os-release, e.g.
+# Devuan or CentOS Stream, is treated like it.
 #
 # Alpine note: bash is not installed by default. Run `apk add bash` first.
 # FreeBSD note: bash is not installed by default. Run `pkg install bash` first.
@@ -80,17 +82,23 @@ detect_system() {
   . /etc/os-release
   OS_ID="${ID:-unknown}"
 
-  case "$OS_ID" in
-    ubuntu|debian|linuxmint|pop)     PM=apt ;;
-    fedora)                           PM=dnf ;;
-    almalinux|rocky|rhel)            PM=dnf ;;
-    alpine)                           PM=apk ;;
-    arch|manjaro|endeavouros|garuda) PM=pacman ;;
-    *)
-      printf 'Unsupported distribution: %s\n' "$OS_ID" >&2
-      printf 'Supported: Debian, Ubuntu, Fedora, AlmaLinux, Rocky, Alpine, Arch, Manjaro, macOS, FreeBSD\n' >&2
-      exit 1 ;;
-  esac
+  # ID first, then the parents of a derivative
+  local distro
+  for distro in "$OS_ID" ${ID_LIKE:-}; do
+    case "$distro" in
+      ubuntu|debian|linuxmint|pop)     PM=apt ;;
+      fedora)                           PM=dnf ;;
+      almalinux|rocky|rhel)            PM=dnf ;;
+      alpine)                           PM=apk ;;
+      arch|manjaro|endeavouros|garuda) PM=pacman ;;
+      *) continue ;;
+    esac
+    return
+  done
+
+  printf 'Unsupported distribution: %s\n' "$OS_ID" >&2
+  printf 'Supported: Debian, Ubuntu, Fedora, AlmaLinux, Rocky, Alpine, Arch, Manjaro and derivatives, macOS, FreeBSD\n' >&2
+  exit 1
 }
 
 detect_system
@@ -213,7 +221,7 @@ case "$PM" in
 esac
 
 # Alpine: VTK is built without Qt support — GUI builds are not possible
-if [[ "$OS_ID" == alpine && "$WITH_GUI" == true ]]; then
+if [[ "$PM" == apk && "$WITH_GUI" == true ]]; then
   echo "Note: Alpine Linux builds VTK without Qt. Forcing --disable-gui."
   WITH_GUI=false
 fi
@@ -325,7 +333,7 @@ _pm_install_prefix() {
   esac
 }
 
-# ── AlmaLinux / Rocky: enable EPEL + CRB before installing ───────────────────
+# ── AlmaLinux / Rocky / CentOS Stream: enable EPEL + CRB before installing ───
 _repos_ready=false
 _ensure_epel_crb() {
   [[ "$_repos_ready" == true ]] && return 0
@@ -398,8 +406,11 @@ if [[ "$MODE" == install ]]; then
   echo ""
 fi
 
-# AlmaLinux / Rocky: repos must be enabled before installing
-[[ "$OS_ID" =~ ^(almalinux|rocky|rhel)$ ]] && _ensure_epel_crb
+# AlmaLinux / Rocky / CentOS Stream: repos must be enabled before installing.
+# Ask rpm: ID_LIKE contains rhel on some Fedora derivatives, too (Nobara).
+if [[ "$PM" == dnf && -n "$(rpm -E '%{?rhel}')" ]]; then
+  _ensure_epel_crb
+fi
 
 echo "Updating package index..."
 _pm_update_index
