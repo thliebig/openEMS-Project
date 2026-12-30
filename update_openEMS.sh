@@ -101,7 +101,7 @@ function install {
 
   cd "$builddir" || die
   echo "installing $builddir ... please wait"
-  if ! make install "${extra_build_arguments[@]}" 2>&1 | tee -a "$LOG_FILE" >> "$STDOUT";
+  if ! make install ${extra_build_arguments[@]+"${extra_build_arguments[@]}"} 2>&1 | tee -a "$LOG_FILE" >> "$STDOUT";
   then
     echo "make install for $builddir failed"
     cd "$BASEDIR" || die
@@ -157,7 +157,7 @@ function parse_args {
   done
 
   # override argument list using basic_args
-  set -- "${basic_args[@]}"
+  set -- ${basic_args[@]+"${basic_args[@]}"}
 
   while true; do
     # "+x" checks whether the variable is unset (not just empty), needed
