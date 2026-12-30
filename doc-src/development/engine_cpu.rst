@@ -42,17 +42,17 @@ desktop CPU with dual-channel DDR4-3200:
      - 167
      - 1.0
    * - CPU engine, without temporal blocking (``OPENEMS_CPU_TBLOCK=0``)
-     - 392
+     - 379
      - 2.3
    * - CPU engine, temporal blocking, generic kernels (``OPENEMS_CPU_ISA=generic``)
-     - 1189
-     - 7.1
+     - 1354
+     - 8.1
    * - CPU engine, temporal blocking, AVX2 kernels (the default)
-     - 1294
-     - 7.7
+     - 1563
+     - 9.4
 
-The last line is more than the main memory can deliver: 1294 million cells
-per second with 48 bytes of fields each are 62 GB/s, more than the 51 GB/s
+The last line is more than the main memory can deliver: 1563 million cells
+per second with 48 bytes of fields each are 75 GB/s, more than the 51 GB/s
 its memory can deliver. Most of these bytes come from the cache.
 
 .. _engine_cpu_runs:
@@ -182,6 +182,17 @@ longer depends on the size of the model, only on the length of its lines
 along the fast axis, so large models block as well as small ones and run
 about as fast.
 
+The engine has a second way to cut the model, the *wavefront*. Here the tiles
+are cut along the split axis only, and a thread sweeps each of them along the
+other slow axis in slabs of two lines. A slab goes through all timesteps of
+the block before the next one starts, and moves down by a line per timestep,
+so it only reads what the slabs before it have finished. The cache then has to
+hold about *k* lines along the sweep, however long that axis is. There are
+only two phases per block, the cores and the wedges along the split axis, so a
+line is loaded from memory twice per block instead of up to four times. On
+many models larger than the cache this is faster than the tiles, but it needs
+at least one tile per thread along the split axis.
+
 Every cell is updated exactly once per half step, with its neighbours at the
 right time, just in a different order; the result does not depend on whether
 the engine blocked or not.
@@ -215,21 +226,23 @@ its core shrinks to a single line, and the wedges are as thin as they get.
 Caches are not that simple, so the engine also tries the tiles of up to two
 timesteps more and fewer. During the first seconds of the run it
 times each for 0.5 s, from the estimate in the direction that gets faster,
-then the flat sweep, and keeps the fastest. The trials are timesteps of the
+then a wavefront, if there is a tile for every thread, and the flat sweep, and
+keeps the fastest. The trials are timesteps of the
 simulation like any other, so they cost only the difference in speed. With ``--verbose=1``
 the engine shows all of it, here for the ``antenna`` case above:
 
 .. code-block:: text
 
-    Engine_CPU: fast axis y, layout NKIJ
+    Engine_CPU: fast axis x, layout NJKI
     Engine_CPU: kernels for avx2
-    Engine_CPU: cache 32 MiB, L3 (sysconf), 1 of 1 such caches for 8 threads; the model 254.784 MiB
-    Engine_CPU: temporal blocking, up to 8 timesteps per block, tiles of 17 lines along z and x, 11x11 tiles
-    Engine_CPU: tiles to try (timesteps:lines) 1) 10:21 2) 9:19 3) 8:17 4) 7:15 5) 6:13, and the flat sweep, 0.5 s each
-    Multithreaded engine: tried tile 1 1351.6 MC/s tile 2 1404.9 MC/s tile 3 1310.8 MC/s tile 4 1226.0 MC/s, flat 392.3 MC/s; running tile 2
+    Engine_CPU: cache 32 MiB, L3 (sysconf), 1 of 1 such caches for 8 threads; the model 254.787 MiB
+    Engine_CPU: temporal blocking, up to 8 timesteps per block, tiles of 17 lines along y and z, 11x11 tiles
+    Engine_CPU: to try (timesteps:lines) tile 10:21, tile 9:19, tile 8:17, tile 7:15, tile 6:13, wavefront 8:17w, and the flat sweep, 0.5 s each
+    Multithreaded engine: tried tile 10:21 1443.6 MC/s tile 9:19 1418.8 MC/s tile 8:17 1331.6 MC/s tile 7:15 1257.2 MC/s wavefront 8:17w 1633.1 MC/s, flat 389.8 MC/s; running wavefront 8:17w
 
-From the estimate (tile 3) the search went to fewer timesteps, which was
-slower, then to more until it got slower again, and kept tile 2.
+From the estimate (tile 8:17) the search went to fewer timesteps, which was
+slower, then to more, which was faster up to the largest tile. The wavefront
+was faster than all of them, so the engine kept it.
 
 Threads
 -------
@@ -260,7 +273,7 @@ Checking what the engine does
 
 - ``--verbose=1`` shows the layout, the kernels, the tiles and the trials, as
   above, or why there is no temporal blocking; at the end of the run also
-  the speed after the trials, of the tile the engine kept.
+  the speed after the trials, of the tile or wavefront the engine kept.
 - ``--debug-operator`` writes the cell model, see
   :ref:`engine_cpu_runs`.
 - The :ref:`speed benchmark <benchmark>` compares engines and builds, also
