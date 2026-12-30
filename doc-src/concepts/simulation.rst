@@ -171,19 +171,17 @@ A blow-up is not caused by a poorly built model. The FDTD update itself is
 inherently stable as long as the timestep respects the CFL/Rennings2 limit,
 and openEMS derives that limit per cell from the local mesh *and* material
 properties — so a coarse mesh, a badly shaped structure or an unusual
-permittivity make the result inaccurate, not unstable. There are two real
-sources:
+permittivity make the result inaccurate, not unstable.
 
-* **The PML.** It is an artificial absorbing material rather than part of the
-  stability criterion, and fringe fields or evanescent waves reaching into it
-  can destabilize it. This is by far the common case, and it applies to
-  unintentional radiators — a stray open trace, an unterminated port — as
-  much as to antennas. See the :ref:`PML boundary <concept_bc_pml>`.
-* **A manually forced timestep.** :meth:`~openEMS.openEMS.SetTimeStep`
-  overrides the calculated value and can set one above the stability limit;
-  it exists for engine verification and should otherwise be left alone. To
-  tune a marginally stable simulation use
-  :meth:`~openEMS.openEMS.SetTimeStepFactor`, which only ever reduces it.
+By far the most common source is **the PML**. It is an artificial absorbing
+material rather than part of the stability criterion, and fringe fields or
+evanescent waves reaching into it can destabilize it. This applies to
+unintentional radiators — a stray open trace, an unterminated port — as much as
+to antennas. See the :ref:`PML boundary <concept_bc_pml>`.
+
+A timestep set by hand with :meth:`~openEMS.openEMS.SetTimeStep` cannot exceed
+the limit: a larger one is reduced to it, with a warning. To tune a marginally
+stable simulation use :meth:`~openEMS.openEMS.SetTimeStepFactor`.
 
 .. seealso::
    :ref:`concept_numerical_method` for why the update is stable, and the

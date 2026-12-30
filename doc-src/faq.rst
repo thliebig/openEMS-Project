@@ -152,9 +152,8 @@ unterminated port). Fringe fields and evanescent waves intruding into the
 least :math:`\lambda/4` away from the PML boundary, or switch that
 boundary to Mur's ABC.
 
-The other possibility is a timestep forced above the stability limit with
-:meth:`~openEMS.openEMS.SetTimeStep`. Use
-:meth:`~openEMS.openEMS.SetTimeStepFactor` instead, which only reduces it.
+If that does not help, try a smaller timestep with
+:meth:`~openEMS.openEMS.SetTimeStepFactor`.
 
 Note that the mesh itself is not a suspect: openEMS derives the timestep
 from the local mesh and material properties of every cell, so a coarse,
