@@ -827,8 +827,9 @@ leaving the structure through it.
 By default the reference impedance is the port resistance of a lumped port, or
 the extracted line impedance of a transmission line or waveguide port. Pass a
 reference impedance to normalize all ports to the same value, e.g. 50 Ω. The
-measurement plane of a transmission line port can be moved afterwards with
-``'RefPlaneShift'`` (Matlab/Octave) or ``ref_plane_shift`` (Python).
+measurement plane of a transmission line or waveguide port can be moved
+afterwards with ``'RefPlaneShift'`` (Matlab/Octave) or ``ref_plane_shift``
+(Python).
 
 .. tabs::
 
