@@ -172,10 +172,11 @@ Three kinds of Absorbing Boundary Conditions are implemented in openEMS.
 
    .. seealso::
 
-      By default, Mur's phase velocity parameter is set to the speed
-      of light in free space. It may be adjusted via
-      :func:`SetBoundaryCond`'s optional argument ``MUR_PhaseVelocity``.
-      For Python, this API is currently unimplemented.
+      By default, Mur's phase velocity parameter is that of a plane wave
+      in the material at the boundary. It may be adjusted, e.g. for a
+      waveguide mode, with the optional argument ``MUR_PhaseVelocity`` of
+      :func:`SetBoundaryCond`: one value, or one per boundary in Python;
+      ``'MUR_PhaseVelocity'`` or ``'MUR_PhaseVelocity_xmin'`` ... in Matlab.
 
    .. warning::
 

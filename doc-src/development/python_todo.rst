@@ -44,26 +44,6 @@ Some model importing and exporting functions are unimplemented
   :meth:`~CSXCAD.CSProperties.CSProperties.AddPolyhedronReader`.
   To export models, use :program:`AppCSXCAD`.
 
-Mur ABC phase velocity parameter adjustment is unimplemented
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-- Type 1: Missing C++ binding.
-
-- Affected APIs: :func:`SetBoundaryCond`'s optional argument
-  ``MUR_PhaseVelocity`` is unimplemented. Mur's ABC cannot be
-  further optimized by tuning ``MUR_PhaseVelocity`` if the
-  boundary doesn't end at a vacuum.
-
-- Workaround: None.
-
-- Comment: The underlying ``Set_Mur_PhaseVel()`` is already declared in
-  ``openEMS/python/openEMS/openEMS.pxd``, it is only never called. The
-  missing piece is an optional argument of
-  :meth:`~openEMS.openEMS.SetBoundaryCond` that forwards it.
-  Note that this is unrelated to the *local* absorbing boundary
-  property :class:`~CSXCAD.CSProperties.CSPropAbsorbingBC`, whose
-  ``PhaseVelocity`` is available in Python.
-
 Dispersive material fitting helpers are unimplemented
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
