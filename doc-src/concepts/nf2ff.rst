@@ -326,9 +326,9 @@ How ``CalcNF2FF`` drives the binary
 
 ``CalcNF2FF`` serialises all parameters into an XML control file, then calls
 the ``nf2ff`` binary as a shell command.  The binary writes the result HDF5,
-which is read back by ``ReadNF2FF``.  If a cached result file already exists
-and ``Mode`` is 0 (the default), the binary is skipped and the cached file is
-read directly — provided the frequency, theta, and phi arrays match.
+which is read back by ``ReadNF2FF``.  With ``Mode`` 0 (the default) the XML file
+asks for ``ReadCached``: the binary keeps an existing result file if it is still
+valid, see below.
 
 **Python**
 
@@ -337,9 +337,11 @@ the ``_nf2ff`` Cython extension.  It constructs an ``_nf2ff._nf2ff`` object,
 feeds it the surface HDF5 files with ``AnalyseFile``, and writes the result
 with ``Write2HDF5``.  No XML file or external binary process is involved.
 With ``read_cached=True`` (the default) an existing result file is used again if
-it holds the requested frequencies, angles, radius, phase centre and mirrors, and
-if the files with the recorded fields are unchanged since.  Otherwise the far
-field is calculated again.
+it was calculated with the same settings from the same recorded fields, otherwise
+the far field is calculated again.  The result file holds an ID of the settings
+and the ``data_id`` of each file with recorded fields, and the C++ ``nf2ff``
+class compares them, for Python and for the binary.  The recorded files may be
+deleted to save space, but only all of them together.
 
 .. seealso::
 
