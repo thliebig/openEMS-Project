@@ -149,8 +149,9 @@ radiating structure**. This applies to any intentional radiator (an
 antenna) as well as unintentional ones (a stray open trace, an
 unterminated port). Fringe fields and evanescent waves intruding into the
 :ref:`PML <concept_bc_pml>` can destabilize it. Move the structure at
-least :math:`\lambda/4` away from the PML boundary, or switch that
-boundary to Mur's ABC.
+least :math:`\lambda/4` away from the PML boundary. The same holds for
+:ref:`Mur's ABC <concept_bc_mur>`. The
+:ref:`impedance matching boundary (IMP) <concept_bc_imp>` is stable there.
 
 If that does not help, try a smaller timestep with
 :meth:`~openEMS.openEMS.SetTimeStepFactor`.

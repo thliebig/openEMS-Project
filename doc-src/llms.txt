@@ -16,7 +16,7 @@ What commonly goes wrong:
 - Flat metal: a metal sheet without thickness needs a mesh line exactly in its plane, otherwise it is ignored ("unused primitive"). Lines at the edges of metal follow the 1/3-2/3 rule; in Python `AddEdges2Grid(dirs='xy', properties=metal, metal_edge_res=...)` adds them, without `metal_edge_res` they are right on the edge.
 - Ports need mesh lines at their position as well.
 - Priorities: where primitives overlap, the one with the higher `priority` wins. Give metal a higher one than the substrate it lies on.
-- Boundaries: the default is `PEC`, a closed metal box. Antennas need `MUR` or `PML_8` on all open sides, and a PML at least a quarter wavelength away from the structure, or the simulation can become unstable.
+- Boundaries: the default is `PEC`, a closed metal box. Antennas need `MUR`, `IMP` or `PML_8` on all open sides, and a PML at least a quarter wavelength away from the structure, or the simulation can become unstable.
 - Losses: `kappa` is a constant conductivity, so a loss tangent converted to it is exact at one frequency only. For thin copper use `AddConductingSheet`, not a material with a thickness of a few micrometres.
 - S-parameters: a run excites one port and gives one column of the matrix. For the full matrix, run once per port, with a new setup each time.
 - Before a long run, check the model in AppCSXCAD and read the warnings of the setup.
@@ -38,7 +38,7 @@ What commonly goes wrong:
 - [Primitives](https://docs.openems.de/en/latest/concepts/primitives.html): boxes, cylinders, polygons, polyhedra, transformations, priorities
 - [Ports](https://docs.openems.de/en/latest/concepts/ports.html): lumped, microstrip, stripline, coplanar, coaxial and waveguide ports
 - [Signals](https://docs.openems.de/en/latest/concepts/signals.html): Gaussian pulse, sine and custom excitation signals
-- [Boundary conditions](https://docs.openems.de/en/latest/concepts/bc.html): PEC, PMC, MUR, PML
+- [Boundary conditions](https://docs.openems.de/en/latest/concepts/bc.html): PEC, PMC, MUR, IMP, PML
 - [Simulation](https://docs.openems.de/en/latest/concepts/simulation.html): end criterion, solver options, warnings and what to do about them
 - [Field dumps](https://docs.openems.de/en/latest/concepts/dump.html): fields in time and frequency domain, as VTK or HDF5
 - [Far field](https://docs.openems.de/en/latest/concepts/nf2ff.html): near-field to far-field transformation, directivity

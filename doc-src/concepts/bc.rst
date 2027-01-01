@@ -35,6 +35,9 @@ discouraged due to poor readability, but one may encounter them in older example
 |                             |           |    |                                                  |
 |                             |           |    | a known phase velocity (:math:`c_0` by default). |
 |                             |           |    |                                                  |
+|                             |           |    | Keep the ends of structures away from it,        |
+|                             |           |    | see :ref:`its stability <concept_bc_mur>`.       |
+|                             |           |    |                                                  |
 |                             |           |    | Named after Gerrit Mur.                          |
 +-----------------------------+-----------+----+--------------------------------------------------+
 |  Perfectly Matched Layer    | ``PML_8`` | 3  | Absorbing. Slowest.                              |
@@ -47,6 +50,13 @@ discouraged due to poor readability, but one may encounter them in older example
 |                             |           |    | Keep structures ``x`` cells away from boundary.  |
 |                             |           |    |                                                  |
 |                             |           |    | For radiating structures, λ / 4 away.            |
++-----------------------------+-----------+----+--------------------------------------------------+
+|  Impedance Matching Boundary| ``IMP``   | 4  | Absorbing. Slow.                                 |
+|                             |           |    |                                                  |
+|                             |           |    | Best only for waves orthogonal to boundary with  |
+|                             |           |    |                                                  |
+|                             |           |    | a known wave impedance (the material's by        |
+|                             |           |    | default). Stable next to structures.             |
 +-----------------------------+-----------+----+--------------------------------------------------+
 
 Example
@@ -146,7 +156,9 @@ users to place them into the PML at boundaries.
    in an EMC test lab, mimicking an infinitely large free space. Image by
    Adamantios (at English Wikipedia), licensed under CC BY-SA 3.0.
 
-Two kinds of Absorbing Boundary Conditions are implemented in openEMS.
+Three kinds of Absorbing Boundary Conditions are implemented in openEMS.
+
+.. _concept_bc_mur:
 
 #. **Mur's Boundary Condition (MUR)**. This is a
    first-generation boundary condition purely defined by differential
@@ -164,6 +176,41 @@ Two kinds of Absorbing Boundary Conditions are implemented in openEMS.
       of light in free space. It may be adjusted via
       :func:`SetBoundaryCond`'s optional argument ``MUR_PhaseVelocity``.
       For Python, this API is currently unimplemented.
+
+   .. warning::
+
+      Mur's ABC absorbs waves that travel towards it. Fields that do not
+      -- the fringe fields of a structure that ends shortly in front of the
+      boundary, at a material interface or a metal edge -- can make it grow
+      slowly, over thousands of timesteps, until the simulation diverges,
+      most of all in long runs (a sinusoidal excitation) and in mostly
+      closed, resonant structures. Keep ends and edges away from a Mur
+      boundary, as for PML (λ/4 is a good start); the growth gets slower
+      with the distance, but a long run can still show it. A structure that runs
+      straight through the boundary (a line, a waveguide) usually is fine,
+      but not always where materials meet at the boundary: e.g. layers of
+      dispersive materials through it grew too. The impedance matching
+      boundary (IMP) is stable in all these cases.
+
+.. _concept_bc_imp:
+
+#. **Impedance Matching Boundary (IMP)**. A first-order absorbing
+   boundary as Mur's, the Silver-Müller condition: the boundary is
+   terminated by the wave impedance :math:`Z` of the material at the
+   boundary, :math:`\sqrt{\mu/\varepsilon}`, as a resistive wall. For a
+   wave arriving at it, it absorbs as well as Mur's ABC, and best at normal
+   incidence. As a resistor it takes energy from any field, fringe fields
+   too, so structures may end close in front of it. A PML beside it may be
+   used as well: the resistive wall goes on through the PML.
+
+   .. seealso::
+
+      For a waveguide mode give its wave impedance, e.g. for a TE mode
+      :math:`Z_{TE} = Z_0 / \sqrt{1 - (f_c/f)^2}`, with the optional
+      argument ``IMP_Impedance`` of :func:`SetBoundaryCond`: one value, or
+      one per boundary in Python (``None`` keeps the material's);
+      ``'IMP_Impedance'`` or ``'IMP_Impedance_xmin'`` ... in Matlab. Like
+      Mur's phase velocity it matches exactly at one frequency.
 
 .. _concept_bc_pml:
 

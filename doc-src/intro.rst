@@ -48,7 +48,7 @@ Features
 * 3D cartesian coordinates (x,y,z) and cylindrical coordinates (ρ, φ, z).
 * Fully graded mesh.
 * Subgrids to reduce simulation time in cylindrical coordinates
-* Absorbing boundary conditions (MUR, PML)
+* Absorbing boundary conditions (MUR, IMP, PML)
 * Field dumps in time and frequency domain as vtk or hdf5 file format
 * Near-field to Far-field (NF2FF) transform for antenna simulation.
 * Coordinate dependent material definitions
